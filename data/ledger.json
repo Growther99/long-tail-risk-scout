@@ -1,0 +1,1802 @@
+{
+  "updatedAt": "2026-12-03T18:49:54.900Z",
+  "verdicts": [
+    {
+      "id": "run-20261204-0141:6GG1PJVgh36fvModRgN4foPthWZraDGNmuc5mdS9WxLY",
+      "runId": "run-20261204-0141",
+      "createdAt": "2026-12-03T18:42:02.192Z",
+      "poolAddress": "6GG1PJVgh36fvModRgN4foPthWZraDGNmuc5mdS9WxLY",
+      "tokenAddress": "8jeqZyoCGjb56GW22pRPxnF6zRFwir1pHDGjGHtPRwmi",
+      "tokenSymbol": "SON",
+      "tokenName": "SON / SOL",
+      "dexId": "meteora-damm-v2",
+      "poolCreatedAt": "2026-12-03T18:40:33Z",
+      "verdict": "WATCH",
+      "score": 54,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "unknown",
+          "detail": "Top-holder data not available on the current API tier.",
+          "weight": 20,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "unknown",
+          "detail": "No recent trades observed at all.",
+          "weight": 15,
+          "points": 3.75,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "unknown",
+          "detail": "Only 0 recent trades — too few to judge flow.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $34,643 / FDV $17,495 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Holder concentration is unknown (API tier gap) — unverified risk.",
+        "No recent trades — the pool may be dead or brand new.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 34643.0614231414,
+        "fdvUsd": 17494.6514,
+        "volume24hUsd": 686.8267432279,
+        "priceUsd": 0.00001769959135249449,
+        "priceChange24hPct": 1.994
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0141:DqEVh5bQ1UNvxzTeKtX9Z4mtE2MZCw91aQEmH4NT2CWg",
+      "runId": "run-20261204-0141",
+      "createdAt": "2026-12-03T18:42:08.276Z",
+      "poolAddress": "DqEVh5bQ1UNvxzTeKtX9Z4mtE2MZCw91aQEmH4NT2CWg",
+      "tokenAddress": "FrzavkLvaMRy3Y4c6WCLiQpUsfwEMHB9L4ygp3gupump",
+      "tokenSymbol": "fork",
+      "tokenName": "fork / SOL",
+      "dexId": "pump-fun",
+      "poolCreatedAt": "2026-12-03T18:40:12Z",
+      "verdict": "WATCH",
+      "score": 54,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "unknown",
+          "detail": "Top-holder data not available on the current API tier.",
+          "weight": 20,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "unknown",
+          "detail": "No recent trades observed at all.",
+          "weight": 15,
+          "points": 3.75,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "unknown",
+          "detail": "Only 0 recent trades — too few to judge flow.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $3,232 / FDV $3,244 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Holder concentration is unknown (API tier gap) — unverified risk.",
+        "No recent trades — the pool may be dead or brand new.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 3231.8519,
+        "fdvUsd": 3244.128383,
+        "volume24hUsd": 6963.2139968951,
+        "priceUsd": 0.0000053275815735328926,
+        "priceChange24hPct": 13.421
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0141:BZxbwe3QZ85iJMVyCLnQksWDv5shVJeeaMCjTtu1A6Cx",
+      "runId": "run-20261204-0141",
+      "createdAt": "2026-12-03T18:42:13.942Z",
+      "poolAddress": "BZxbwe3QZ85iJMVyCLnQksWDv5shVJeeaMCjTtu1A6Cx",
+      "tokenAddress": "A5ZgPDXJQSQ8hqCTjmKtSgw3jbNYqkBxwjoDDyrfMLUY",
+      "tokenSymbol": "SWOLF",
+      "tokenName": "SWOLF / STRK",
+      "dexId": "pump-fun",
+      "poolCreatedAt": "2026-12-03T18:40:26Z",
+      "verdict": "WATCH",
+      "score": 54,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "unknown",
+          "detail": "Top-holder data not available on the current API tier.",
+          "weight": 20,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "unknown",
+          "detail": "No recent trades observed at all.",
+          "weight": 15,
+          "points": 3.75,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "unknown",
+          "detail": "Only 0 recent trades — too few to judge flow.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $2,839 / FDV $3,610 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Holder concentration is unknown (API tier gap) — unverified risk.",
+        "No recent trades — the pool may be dead or brand new.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 2838.53086625187,
+        "fdvUsd": 3609.859522,
+        "volume24hUsd": 359.4378856691,
+        "priceUsd": 0.000003609859521922648,
+        "priceChange24hPct": -1.235
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0141:8K8dJUJCGCGJDS2HeQHamGJUg9kZ2vEiHaZg2V5HeFrL",
+      "runId": "run-20261204-0141",
+      "createdAt": "2026-12-03T18:42:20.475Z",
+      "poolAddress": "8K8dJUJCGCGJDS2HeQHamGJUg9kZ2vEiHaZg2V5HeFrL",
+      "tokenAddress": "A3LjNgYXnPRXxL6aWhow5eB4kCLMXtXY2dsfYCEdpump",
+      "tokenSymbol": "$LA BEAST",
+      "tokenName": "$LA BEAST / SOL",
+      "dexId": "pump-fun",
+      "poolCreatedAt": "2026-12-03T18:40:23Z",
+      "verdict": "WATCH",
+      "score": 54,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "unknown",
+          "detail": "Top-holder data not available on the current API tier.",
+          "weight": 20,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "unknown",
+          "detail": "No recent trades observed at all.",
+          "weight": 15,
+          "points": 3.75,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "unknown",
+          "detail": "Only 0 recent trades — too few to judge flow.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $2,815 / FDV $5,546 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Holder concentration is unknown (API tier gap) — unverified risk.",
+        "No recent trades — the pool may be dead or brand new.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 2815.38229649126,
+        "fdvUsd": 5546.061076,
+        "volume24hUsd": 46.5939310008,
+        "priceUsd": 0.0000031362221717358804,
+        "priceChange24hPct": 45.385
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0141:DiMphBUFmFLuWtKzuSryVWbbuTHkqxG1TbTgPEEgcqpK",
+      "runId": "run-20261204-0141",
+      "createdAt": "2026-12-03T18:42:26.562Z",
+      "poolAddress": "DiMphBUFmFLuWtKzuSryVWbbuTHkqxG1TbTgPEEgcqpK",
+      "tokenAddress": "4zPrEicEnYczJud2Q1JsCMaMfGXouMV2djM95WJbpeTM",
+      "tokenSymbol": "NOBIBI",
+      "tokenName": "NOBIBI / DJT",
+      "dexId": "pump-fun",
+      "poolCreatedAt": "2026-12-03T18:40:12Z",
+      "verdict": "WATCH",
+      "score": 54,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "unknown",
+          "detail": "Top-holder data not available on the current API tier.",
+          "weight": 20,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "unknown",
+          "detail": "No recent trades observed at all.",
+          "weight": 15,
+          "points": 3.75,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "unknown",
+          "detail": "Only 0 recent trades — too few to judge flow.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $2,483 / FDV $3,165 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Holder concentration is unknown (API tier gap) — unverified risk.",
+        "No recent trades — the pool may be dead or brand new.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 2483.14287652238,
+        "fdvUsd": 3165.108804,
+        "volume24hUsd": 120.2994432522,
+        "priceUsd": 0.000003077784724354174,
+        "priceChange24hPct": 3.684
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0141:CL3EbpZddpMxGf6yc7TCqard8BfHnxoFq9vsMftnV18x",
+      "runId": "run-20261204-0141",
+      "createdAt": "2026-12-03T18:42:32.460Z",
+      "poolAddress": "CL3EbpZddpMxGf6yc7TCqard8BfHnxoFq9vsMftnV18x",
+      "tokenAddress": "6Em4CC5MFGnd7SBtMc8Hrp7shg6WvjHRUmU125bMpump",
+      "tokenSymbol": "fork",
+      "tokenName": "fork / SOL",
+      "dexId": "pump-fun",
+      "poolCreatedAt": "2026-12-03T18:40:29Z",
+      "verdict": "WATCH",
+      "score": 54,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "unknown",
+          "detail": "Top-holder data not available on the current API tier.",
+          "weight": 20,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "unknown",
+          "detail": "No recent trades observed at all.",
+          "weight": 15,
+          "points": 3.75,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "unknown",
+          "detail": "Only 0 recent trades — too few to judge flow.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $2,448 / FDV $2,381 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Holder concentration is unknown (API tier gap) — unverified risk.",
+        "No recent trades — the pool may be dead or brand new.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 2448.44600219982,
+        "fdvUsd": 2380.550799,
+        "volume24hUsd": 492.9383814001,
+        "priceUsd": 0.000003232106789249266,
+        "priceChange24hPct": 18.585
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0141:BvZ5eQEWcadVKPjZcFFZzsU7KUVLQR6WPMM2SAEgF92",
+      "runId": "run-20261204-0141",
+      "createdAt": "2026-12-03T18:42:38.649Z",
+      "poolAddress": "BvZ5eQEWcadVKPjZcFFZzsU7KUVLQR6WPMM2SAEgF92",
+      "tokenAddress": "9hCeiH1KTDgRZjKF1swKXVYaDUqF2vSoPgBiSujapump",
+      "tokenSymbol": "PYRO",
+      "tokenName": "PYRO / SOL",
+      "dexId": "pump-fun",
+      "poolCreatedAt": "2026-12-03T18:40:16Z",
+      "verdict": "WATCH",
+      "score": 54,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "unknown",
+          "detail": "Top-holder data not available on the current API tier.",
+          "weight": 20,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "unknown",
+          "detail": "No recent trades observed at all.",
+          "weight": 15,
+          "points": 3.75,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "unknown",
+          "detail": "Only 0 recent trades — too few to judge flow.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $2,277 / FDV $2,682 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Holder concentration is unknown (API tier gap) — unverified risk.",
+        "No recent trades — the pool may be dead or brand new.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 2277.2805,
+        "fdvUsd": 2681.636206,
+        "volume24hUsd": 1127.069419756,
+        "priceUsd": 0.0000021017855697852288,
+        "priceChange24hPct": -0.709
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0141:3tVMYacTUMomcjndeKxgF2s69WBGSDoEc7Fiio3xrk88",
+      "runId": "run-20261204-0141",
+      "createdAt": "2026-12-03T18:42:44.544Z",
+      "poolAddress": "3tVMYacTUMomcjndeKxgF2s69WBGSDoEc7Fiio3xrk88",
+      "tokenAddress": "4CpcqRzCGkJYpAsR8kmSsADZg7kpMm38LJERekTfpump",
+      "tokenSymbol": "ULTRA",
+      "tokenName": "ULTRA / SOL",
+      "dexId": "pump-fun",
+      "poolCreatedAt": "2026-12-03T18:40:21Z",
+      "verdict": "WATCH",
+      "score": 54,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "unknown",
+          "detail": "Top-holder data not available on the current API tier.",
+          "weight": 20,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "unknown",
+          "detail": "No recent trades observed at all.",
+          "weight": 15,
+          "points": 3.75,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "unknown",
+          "detail": "Only 0 recent trades — too few to judge flow.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $1,893 / FDV $2,478 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Holder concentration is unknown (API tier gap) — unverified risk.",
+        "No recent trades — the pool may be dead or brand new.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 1893.3524,
+        "fdvUsd": 2478.338066,
+        "volume24hUsd": 84.5392525359,
+        "priceUsd": 0.000001048780663211539,
+        "priceChange24hPct": -34.288
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0143:H5XeHn2CxaxJZb2u5TRdb5bBJsDj49utcEDgXerFvQ4W",
+      "runId": "run-20261204-0143",
+      "createdAt": "2026-12-03T18:43:10.704Z",
+      "poolAddress": "H5XeHn2CxaxJZb2u5TRdb5bBJsDj49utcEDgXerFvQ4W",
+      "tokenAddress": "bc1zCMLwGLWETCjqGYL3Aop8YFciwi6xNBafQSYxjWy",
+      "tokenSymbol": "bc1z",
+      "tokenName": "bc1z / WBTC",
+      "dexId": "pump-fun",
+      "poolCreatedAt": "2026-12-03T18:42:33Z",
+      "verdict": "WATCH",
+      "score": 54,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "unknown",
+          "detail": "Top-holder data not available on the current API tier.",
+          "weight": 20,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "unknown",
+          "detail": "No recent trades observed at all.",
+          "weight": 15,
+          "points": 3.75,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "unknown",
+          "detail": "Only 0 recent trades — too few to judge flow.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $5,558 / FDV $6,293 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Holder concentration is unknown (API tier gap) — unverified risk.",
+        "No recent trades — the pool may be dead or brand new.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 5557.5407,
+        "fdvUsd": 6292.671587,
+        "volume24hUsd": 6440.7708246181,
+        "priceUsd": 0.000003988065418991048,
+        "priceChange24hPct": 16.728
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0143:9xuWxymnGPzTNb2NREhZNcimyQUzt7PWpcsAAnT4DU1Q",
+      "runId": "run-20261204-0143",
+      "createdAt": "2026-12-03T18:43:16.802Z",
+      "poolAddress": "9xuWxymnGPzTNb2NREhZNcimyQUzt7PWpcsAAnT4DU1Q",
+      "tokenAddress": "88FkZqRTWfhFnZRUK319qxGXudsxrM7FMi4eGAHzpump",
+      "tokenSymbol": "GRU",
+      "tokenName": "GRU / SOL",
+      "dexId": "pump-fun",
+      "poolCreatedAt": "2026-12-03T18:42:35Z",
+      "verdict": "WATCH",
+      "score": 54,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "unknown",
+          "detail": "Top-holder data not available on the current API tier.",
+          "weight": 20,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "unknown",
+          "detail": "No recent trades observed at all.",
+          "weight": 15,
+          "points": 3.75,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "unknown",
+          "detail": "Only 0 recent trades — too few to judge flow.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $3,933 / FDV $7,545 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Holder concentration is unknown (API tier gap) — unverified risk.",
+        "No recent trades — the pool may be dead or brand new.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 3932.5429,
+        "fdvUsd": 7545.471248,
+        "volume24hUsd": 13046.3583801583,
+        "priceUsd": 0.000007545471247628509,
+        "priceChange24hPct": 136.564
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0149:Bbv1C7pyo6fw4hLesKxjq9t9ESo5AYv2ScA3K8ZraT25",
+      "runId": "run-20261204-0149",
+      "createdAt": "2026-12-03T18:49:09.523Z",
+      "poolAddress": "Bbv1C7pyo6fw4hLesKxjq9t9ESo5AYv2ScA3K8ZraT25",
+      "tokenAddress": "GWKxM6TwTKyBfp3eoC3vqrw1p8FXhdHsyeKMxLd5UUBv",
+      "tokenSymbol": "GLACIER",
+      "tokenName": "GLACIER / SOL",
+      "dexId": "meteora-dbc",
+      "poolCreatedAt": "2026-12-03T18:48:23Z",
+      "verdict": "SCOUT",
+      "score": 80,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Bbv1C7pyo6fw4hLesKxjq9t9ESo5AYv2ScA3K8ZraT25"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Bbv1C7pyo6fw4hLesKxjq9t9ESo5AYv2ScA3K8ZraT25"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "pass",
+          "detail": "Top-10 hold 0.0% — well distributed.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Bbv1C7pyo6fw4hLesKxjq9t9ESo5AYv2ScA3K8ZraT25"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Bbv1C7pyo6fw4hLesKxjq9t9ESo5AYv2ScA3K8ZraT25"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "pass",
+          "detail": "3 sell trades observed — holders can exit.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Bbv1C7pyo6fw4hLesKxjq9t9ESo5AYv2ScA3K8ZraT25"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "unknown",
+          "detail": "Only 12 recent trades — too few to judge flow.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Bbv1C7pyo6fw4hLesKxjq9t9ESo5AYv2ScA3K8ZraT25"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $23,573 / FDV $25,578 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Bbv1C7pyo6fw4hLesKxjq9t9ESo5AYv2ScA3K8ZraT25"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Top-10 holders hold only 0.0% — distribution looks healthy.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 23572.8387,
+        "fdvUsd": 25578.25866,
+        "volume24hUsd": 669.7683708517,
+        "priceUsd": 0.000026144339350379356,
+        "priceChange24hPct": 181.888
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0149:9YrLCcF9LmKW8ffjeCoyg1JZA1SVVaFHXm2G8iXEwA14",
+      "runId": "run-20261204-0149",
+      "createdAt": "2026-12-03T18:49:15.899Z",
+      "poolAddress": "9YrLCcF9LmKW8ffjeCoyg1JZA1SVVaFHXm2G8iXEwA14",
+      "tokenAddress": "6nwt2MRrzYWQCUYUwaYJwqSFUUezdrKUpykGXmfJvCU8",
+      "tokenSymbol": "Quantumcat",
+      "tokenName": "Quantumcat / SOL",
+      "dexId": "pumpswap",
+      "poolCreatedAt": "2026-12-03T18:48:15Z",
+      "verdict": "SCOUT",
+      "score": 88,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/9YrLCcF9LmKW8ffjeCoyg1JZA1SVVaFHXm2G8iXEwA14"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/9YrLCcF9LmKW8ffjeCoyg1JZA1SVVaFHXm2G8iXEwA14"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "pass",
+          "detail": "Top-10 hold 0.0% — well distributed.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/9YrLCcF9LmKW8ffjeCoyg1JZA1SVVaFHXm2G8iXEwA14"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/9YrLCcF9LmKW8ffjeCoyg1JZA1SVVaFHXm2G8iXEwA14"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "pass",
+          "detail": "10 sell trades observed — holders can exit.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/9YrLCcF9LmKW8ffjeCoyg1JZA1SVVaFHXm2G8iXEwA14"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "warn",
+          "detail": "80 buys / 10 sells — one-sided flow.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/9YrLCcF9LmKW8ffjeCoyg1JZA1SVVaFHXm2G8iXEwA14"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "pass",
+          "detail": "Liquidity $11,601 / FDV $479,126.",
+          "weight": 10,
+          "points": 10,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/9YrLCcF9LmKW8ffjeCoyg1JZA1SVVaFHXm2G8iXEwA14"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Top-10 holders hold only 0.0% — distribution looks healthy.",
+        "Trade flow is one-sided — momentum may be manufactured."
+      ],
+      "snapshot": {
+        "liquidityUsd": 11601.2611,
+        "fdvUsd": 479126.476358253,
+        "volume24hUsd": 6681.7818247637,
+        "priceUsd": 0.0004767499801581582,
+        "priceChange24hPct": 8159.124
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0149:2Z1HyZErooipDvfi7Kmm68vEmzzGqaS1J75Cf6Hbmu8m",
+      "runId": "run-20261204-0149",
+      "createdAt": "2026-12-03T18:49:21.748Z",
+      "poolAddress": "2Z1HyZErooipDvfi7Kmm68vEmzzGqaS1J75Cf6Hbmu8m",
+      "tokenAddress": "BEmXdpQUubS2ZMz14jfpxLsJJUeCrWD539Ad5XtSFFZi",
+      "tokenSymbol": "PQC",
+      "tokenName": "PQC / SOL",
+      "dexId": "pumpswap",
+      "poolCreatedAt": "2026-12-03T18:48:20Z",
+      "verdict": "WATCH",
+      "score": 68,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/2Z1HyZErooipDvfi7Kmm68vEmzzGqaS1J75Cf6Hbmu8m"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/2Z1HyZErooipDvfi7Kmm68vEmzzGqaS1J75Cf6Hbmu8m"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "unknown",
+          "detail": "Top-holder data not available on the current API tier.",
+          "weight": 20,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/2Z1HyZErooipDvfi7Kmm68vEmzzGqaS1J75Cf6Hbmu8m"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/2Z1HyZErooipDvfi7Kmm68vEmzzGqaS1J75Cf6Hbmu8m"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "pass",
+          "detail": "9 sell trades observed — holders can exit.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/2Z1HyZErooipDvfi7Kmm68vEmzzGqaS1J75Cf6Hbmu8m"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "warn",
+          "detail": "31 buys / 9 sells — one-sided flow.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/2Z1HyZErooipDvfi7Kmm68vEmzzGqaS1J75Cf6Hbmu8m"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $10,909 / FDV $5,970 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/2Z1HyZErooipDvfi7Kmm68vEmzzGqaS1J75Cf6Hbmu8m"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Holder concentration is unknown (API tier gap) — unverified risk.",
+        "Trade flow is one-sided — momentum may be manufactured.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 10909.2739,
+        "fdvUsd": 5970.250271,
+        "volume24hUsd": 745.4234435245,
+        "priceUsd": 0.000005952501868301265,
+        "priceChange24hPct": 7.822
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0149:BFKTiy7JczmZKLV5fsFyeFQNyp2Uamb7pzQcmFqaMrSJ",
+      "runId": "run-20261204-0149",
+      "createdAt": "2026-12-03T18:49:28.776Z",
+      "poolAddress": "BFKTiy7JczmZKLV5fsFyeFQNyp2Uamb7pzQcmFqaMrSJ",
+      "tokenAddress": "8QGqRLcBY3wx3HLXhMQx9VajDokgWG8FCycDZNBKpump",
+      "tokenSymbol": "HEHE",
+      "tokenName": "HEHE / SOL",
+      "dexId": "pump-fun",
+      "poolCreatedAt": "2026-12-03T18:48:23Z",
+      "verdict": "WATCH",
+      "score": 68,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/BFKTiy7JczmZKLV5fsFyeFQNyp2Uamb7pzQcmFqaMrSJ"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/BFKTiy7JczmZKLV5fsFyeFQNyp2Uamb7pzQcmFqaMrSJ"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "unknown",
+          "detail": "Top-holder data not available on the current API tier.",
+          "weight": 20,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/BFKTiy7JczmZKLV5fsFyeFQNyp2Uamb7pzQcmFqaMrSJ"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/BFKTiy7JczmZKLV5fsFyeFQNyp2Uamb7pzQcmFqaMrSJ"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "pass",
+          "detail": "97 sell trades observed — holders can exit.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/BFKTiy7JczmZKLV5fsFyeFQNyp2Uamb7pzQcmFqaMrSJ"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "warn",
+          "detail": "3 buys / 97 sells — one-sided flow.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/BFKTiy7JczmZKLV5fsFyeFQNyp2Uamb7pzQcmFqaMrSJ"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $1,517 / FDV $1,892 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/BFKTiy7JczmZKLV5fsFyeFQNyp2Uamb7pzQcmFqaMrSJ"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Holder concentration is unknown (API tier gap) — unverified risk.",
+        "Trade flow is one-sided — momentum may be manufactured.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 1517.3497,
+        "fdvUsd": 1891.850293,
+        "volume24hUsd": 8222.2401731781,
+        "priceUsd": 0.00000188353736736815,
+        "priceChange24hPct": -60.144
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0149:GTvG4Zx2uZhnukKdn1S7pXMD7sGp2HbZAYnrqDQGXbkT",
+      "runId": "run-20261204-0149",
+      "createdAt": "2026-12-03T18:49:35.845Z",
+      "poolAddress": "GTvG4Zx2uZhnukKdn1S7pXMD7sGp2HbZAYnrqDQGXbkT",
+      "tokenAddress": "WMqh2tAmgKDYeYbmYWnwz87gAbNTJBYziUPgUnNpump",
+      "tokenSymbol": "QGLOW",
+      "tokenName": "QGLOW / SOL",
+      "dexId": "pump-fun",
+      "poolCreatedAt": "2026-12-03T18:48:24Z",
+      "verdict": "WATCH",
+      "score": 68,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/GTvG4Zx2uZhnukKdn1S7pXMD7sGp2HbZAYnrqDQGXbkT"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/GTvG4Zx2uZhnukKdn1S7pXMD7sGp2HbZAYnrqDQGXbkT"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "unknown",
+          "detail": "Top-holder data not available on the current API tier.",
+          "weight": 20,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/GTvG4Zx2uZhnukKdn1S7pXMD7sGp2HbZAYnrqDQGXbkT"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/GTvG4Zx2uZhnukKdn1S7pXMD7sGp2HbZAYnrqDQGXbkT"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "pass",
+          "detail": "88 sell trades observed — holders can exit.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/GTvG4Zx2uZhnukKdn1S7pXMD7sGp2HbZAYnrqDQGXbkT"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "warn",
+          "detail": "12 buys / 88 sells — one-sided flow.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/GTvG4Zx2uZhnukKdn1S7pXMD7sGp2HbZAYnrqDQGXbkT"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $1,494 / FDV $1,885 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/GTvG4Zx2uZhnukKdn1S7pXMD7sGp2HbZAYnrqDQGXbkT"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Holder concentration is unknown (API tier gap) — unverified risk.",
+        "Trade flow is one-sided — momentum may be manufactured.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 1494.118,
+        "fdvUsd": 1885.170561,
+        "volume24hUsd": 11209.73051321,
+        "priceUsd": 0.0000018851705606113673,
+        "priceChange24hPct": -69.702
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0149:FSHwb4vHQWHkg6dDU3M45zNuhZrr2aRGQDAckFTHJUfH",
+      "runId": "run-20261204-0149",
+      "createdAt": "2026-12-03T18:49:42.699Z",
+      "poolAddress": "FSHwb4vHQWHkg6dDU3M45zNuhZrr2aRGQDAckFTHJUfH",
+      "tokenAddress": "4xcwgcWNDKfGGMADddFZHixfhkA4ythd4gJPegTdpump",
+      "tokenSymbol": "QCAT",
+      "tokenName": "QCAT / SOL",
+      "dexId": "pump-fun",
+      "poolCreatedAt": "2026-12-03T18:48:15Z",
+      "verdict": "WATCH",
+      "score": 68,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/FSHwb4vHQWHkg6dDU3M45zNuhZrr2aRGQDAckFTHJUfH"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/FSHwb4vHQWHkg6dDU3M45zNuhZrr2aRGQDAckFTHJUfH"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "unknown",
+          "detail": "Top-holder data not available on the current API tier.",
+          "weight": 20,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/FSHwb4vHQWHkg6dDU3M45zNuhZrr2aRGQDAckFTHJUfH"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/FSHwb4vHQWHkg6dDU3M45zNuhZrr2aRGQDAckFTHJUfH"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "pass",
+          "detail": "92 sell trades observed — holders can exit.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/FSHwb4vHQWHkg6dDU3M45zNuhZrr2aRGQDAckFTHJUfH"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "warn",
+          "detail": "8 buys / 92 sells — one-sided flow.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/FSHwb4vHQWHkg6dDU3M45zNuhZrr2aRGQDAckFTHJUfH"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $1,492 / FDV $1,885 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/FSHwb4vHQWHkg6dDU3M45zNuhZrr2aRGQDAckFTHJUfH"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Holder concentration is unknown (API tier gap) — unverified risk.",
+        "Trade flow is one-sided — momentum may be manufactured.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 1491.9984,
+        "fdvUsd": 1885.215134,
+        "volume24hUsd": 7237.5484438597,
+        "priceUsd": 0.000001885215134315243,
+        "priceChange24hPct": -63.821
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0149:7dBGkZodui1KNKQk444DCSvZ7uyrt7NK1fK7161RyUQY",
+      "runId": "run-20261204-0149",
+      "createdAt": "2026-12-03T18:49:48.820Z",
+      "poolAddress": "7dBGkZodui1KNKQk444DCSvZ7uyrt7NK1fK7161RyUQY",
+      "tokenAddress": "8doUygD33xT8MkyWN6CFZESGpszgfLuxATERyBjySTNK",
+      "tokenSymbol": "ZTONKS",
+      "tokenName": "ZTONKS / ZEC",
+      "dexId": "stonkfun",
+      "poolCreatedAt": "2026-12-03T18:48:36Z",
+      "verdict": "SCOUT",
+      "score": 88,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/7dBGkZodui1KNKQk444DCSvZ7uyrt7NK1fK7161RyUQY"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/7dBGkZodui1KNKQk444DCSvZ7uyrt7NK1fK7161RyUQY"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "pass",
+          "detail": "Top-10 hold 0.0% — well distributed.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/7dBGkZodui1KNKQk444DCSvZ7uyrt7NK1fK7161RyUQY"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/7dBGkZodui1KNKQk444DCSvZ7uyrt7NK1fK7161RyUQY"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "pass",
+          "detail": "40 sell trades observed — holders can exit.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/7dBGkZodui1KNKQk444DCSvZ7uyrt7NK1fK7161RyUQY"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "pass",
+          "detail": "46 buys / 40 sells — balanced flow.",
+          "weight": 10,
+          "points": 10,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/7dBGkZodui1KNKQk444DCSvZ7uyrt7NK1fK7161RyUQY"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $2,869 / FDV $2,966 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/7dBGkZodui1KNKQk444DCSvZ7uyrt7NK1fK7161RyUQY"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Top-10 holders hold only 0.0% — distribution looks healthy.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 2869.2686,
+        "fdvUsd": 2966.223361,
+        "volume24hUsd": 4446.5206216037,
+        "priceUsd": 0.000002797314720181337,
+        "priceChange24hPct": 41.399
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    },
+    {
+      "id": "run-20261204-0149:EVpUPCyCrN6AGcxM6Juto8mej71VD7o9K6KfdMUMN55T",
+      "runId": "run-20261204-0149",
+      "createdAt": "2026-12-03T18:49:54.899Z",
+      "poolAddress": "EVpUPCyCrN6AGcxM6Juto8mej71VD7o9K6KfdMUMN55T",
+      "tokenAddress": "D4oC8jAS4RQ5Sg5HHWezk1cXk2nP2b8o6A71RXBppump",
+      "tokenSymbol": "SHELL",
+      "tokenName": "SHELL / SOL",
+      "dexId": "pump-fun",
+      "poolCreatedAt": "2026-12-03T18:48:40Z",
+      "verdict": "SCOUT",
+      "score": 88,
+      "checks": [
+        {
+          "id": "mint-authority",
+          "label": "Mint authority",
+          "status": "pass",
+          "detail": "Mint authority revoked — supply cannot be inflated.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/EVpUPCyCrN6AGcxM6Juto8mej71VD7o9K6KfdMUMN55T"
+        },
+        {
+          "id": "freeze-authority",
+          "label": "Freeze authority",
+          "status": "pass",
+          "detail": "Freeze authority revoked — holders cannot be frozen out.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/EVpUPCyCrN6AGcxM6Juto8mej71VD7o9K6KfdMUMN55T"
+        },
+        {
+          "id": "top10-holders",
+          "label": "Top-10 holders",
+          "status": "pass",
+          "detail": "Top-10 hold 0.0% — well distributed.",
+          "weight": 20,
+          "points": 20,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/EVpUPCyCrN6AGcxM6Juto8mej71VD7o9K6KfdMUMN55T"
+        },
+        {
+          "id": "gt-score",
+          "label": "GT Score",
+          "status": "unknown",
+          "detail": "GT Score not returned for this pool.",
+          "weight": 10,
+          "points": 2.5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/EVpUPCyCrN6AGcxM6Juto8mej71VD7o9K6KfdMUMN55T"
+        },
+        {
+          "id": "sellability",
+          "label": "Sellability",
+          "status": "pass",
+          "detail": "36 sell trades observed — holders can exit.",
+          "weight": 15,
+          "points": 15,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/EVpUPCyCrN6AGcxM6Juto8mej71VD7o9K6KfdMUMN55T"
+        },
+        {
+          "id": "trade-pattern",
+          "label": "Trade pattern",
+          "status": "pass",
+          "detail": "64 buys / 36 sells — balanced flow.",
+          "weight": 10,
+          "points": 10,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/EVpUPCyCrN6AGcxM6Juto8mej71VD7o9K6KfdMUMN55T"
+        },
+        {
+          "id": "size-floor",
+          "label": "Size floor",
+          "status": "warn",
+          "detail": "Liquidity $3,220 / FDV $5,496 — below the size floor.",
+          "weight": 10,
+          "points": 5,
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/EVpUPCyCrN6AGcxM6Juto8mej71VD7o9K6KfdMUMN55T"
+        }
+      ],
+      "reasons": [
+        "Mint authority is revoked, so the supply cannot be inflated.",
+        "Top-10 holders hold only 0.0% — distribution looks healthy.",
+        "Liquidity/FDV is below the size floor — thin pool, easy to abandon."
+      ],
+      "snapshot": {
+        "liquidityUsd": 3219.7489,
+        "fdvUsd": 5495.684366,
+        "volume24hUsd": 3792.9894452757,
+        "priceUsd": 0.000005394622893934004,
+        "priceChange24hPct": 88.277
+      },
+      "outcome": {
+        "checked24hAt": null,
+        "priceChange24hPct": null,
+        "liquidityChange24hPct": null,
+        "correct24h": null,
+        "checked7dAt": null,
+        "priceChange7dPct": null,
+        "correct7d": null
+      }
+    }
+  ],
+  "version": 1
+}

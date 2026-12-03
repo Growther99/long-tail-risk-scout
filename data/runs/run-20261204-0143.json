@@ -1,0 +1,29 @@
+{
+  "runId": "run-20261204-0143",
+  "startedAt": "2026-12-03T18:43:02.951Z",
+  "finishedAt": "2026-12-03T18:43:16.808Z",
+  "tier": "demo",
+  "poolsConsidered": 20,
+  "poolsScored": 2,
+  "verdicts": {
+    "SCOUT": 0,
+    "WATCH": 2,
+    "AVOID": 0
+  },
+  "verdictIds": [
+    "run-20261204-0143:H5XeHn2CxaxJZb2u5TRdb5bBJsDj49utcEDgXerFvQ4W",
+    "run-20261204-0143:9xuWxymnGPzTNb2NREhZNcimyQUzt7PWpcsAAnT4DU1Q"
+  ],
+  "gaps": [
+    "top_holders: top_holders: CoinGecko /onchain/networks/solana/tokens/bc1zCMLwGLWETCjqGYL3Aop8YFciwi6xNBafQSYxjWy/top_holders -> HTTP 401: {\"status\":{\"timestamp\":\"2026-12-03T18:43:08.918Z\",\"error_code\":401,\"error_message\":\"Requests without API key are not allowed for this endpoint. Sign up for an API plan at: https://www.coingecko.com/en",
+    "top_holders: top_holders: CoinGecko /onchain/networks/solana/tokens/88FkZqRTWfhFnZRUK319qxGXudsxrM7FMi4eGAHzpump/top_holders -> HTTP 429: {\"status\":{\"error_code\":429,\"error_message\":\"You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/api/pricing to subscribe to our API plans for higher rate limits.\"}}"
+  ],
+  "errors": [
+    "bc1z getPool failed (H5XeHn2CxaxJZb2u5TRdb5bBJsDj49utcEDgXerFvQ4W): CoinGecko /onchain/networks/solana/pools/H5XeHn2CxaxJZb2u5TRdb5bBJsDj49utcEDgXerFvQ4W -> HTTP 401: {\"status\":{\"timestamp\":\"2026-12-03T18:43:06.105Z\",\"error_code\":401,\"error_message\":\"Requests without API key are not allowed for this endpoint. Sign up for an API plan at: https://www.coingecko.com/en — using discovery row",
+    "bc1z getTokenInfo failed: CoinGecko /onchain/networks/solana/tokens/bc1zCMLwGLWETCjqGYL3Aop8YFciwi6xNBafQSYxjWy -> HTTP 401: {\"status\":{\"timestamp\":\"2026-12-03T18:43:07.498Z\",\"error_code\":401,\"error_message\":\"Requests without API key are not allowed for this endpoint. Sign up for an API plan at: https://www.coingecko.com/en",
+    "bc1z getPoolTrades failed: CoinGecko /onchain/networks/solana/pools/H5XeHn2CxaxJZb2u5TRdb5bBJsDj49utcEDgXerFvQ4W/trades -> HTTP 401: {\"status\":{\"timestamp\":\"2026-12-03T18:43:10.424Z\",\"error_code\":401,\"error_message\":\"Requests without API key are not allowed for this endpoint. Sign up for an API plan at: https://www.coingecko.com/en",
+    "GRU getPool failed (9xuWxymnGPzTNb2NREhZNcimyQUzt7PWpcsAAnT4DU1Q): CoinGecko /onchain/networks/solana/pools/9xuWxymnGPzTNb2NREhZNcimyQUzt7PWpcsAAnT4DU1Q -> HTTP 429: {\"status\":{\"error_code\":429,\"error_message\":\"You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/api/pricing to subscribe to our API plans for higher rate limits.\"}} — using discovery row",
+    "GRU getTokenInfo failed: CoinGecko /onchain/networks/solana/tokens/88FkZqRTWfhFnZRUK319qxGXudsxrM7FMi4eGAHzpump -> HTTP 429: {\"status\":{\"error_code\":429,\"error_message\":\"You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/api/pricing to subscribe to our API plans for higher rate limits.\"}}",
+    "GRU getPoolTrades failed: CoinGecko /onchain/networks/solana/pools/9xuWxymnGPzTNb2NREhZNcimyQUzt7PWpcsAAnT4DU1Q/trades -> HTTP 429: {\"status\":{\"error_code\":429,\"error_message\":\"You've exceeded the Rate Limit. Please visit https://www.coingecko.com/en/api/pricing to subscribe to our API plans for higher rate limits.\"}}"
+  ]
+}
