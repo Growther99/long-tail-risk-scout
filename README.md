@@ -7,6 +7,12 @@ runs a due-diligence checklist on each candidate, and publishes a scored
 verdict — **SCOUT / WATCH / AVOID** — with a written reason. Every number
 links to the CoinGecko API call behind it.
 
+**Live demo:** https://long-tail-risk-scout.vercel.app
+
+**Demo video (2–3 min):** coming soon — YouTube link will be added here
+before submission.
+<!-- TODO: replace the line above with the YouTube demo video URL. -->
+
 **Memory is the differentiator.** Every verdict goes into a ledger and is
 re-checked after 24h and 7d. The dashboard shows a live, *measured* hit
 rate per verdict class ("AVOID was right 11/13 times") — not a claimed
@@ -49,6 +55,67 @@ authority read from Solana RPC (`getAccountInfo` on the token mint), and
 all verdicts concern Solana tokens. The agent is read-only — it never
 holds funds, never signs, never trades.
 
+## How a run works
+
+1. **Discover** — `GET /onchain/networks/solana/new_pools`, keep pools
+   < 48h old with ≥ $500 liquidity, top 8 by liquidity.
+2. **Diligence** — per pool: pool detail, token info (GT Score), top-10
+   holders, recent trades, mint/freeze authority from Solana RPC.
+3. **Score** — deterministic weighted checklist (`lib/agent/scorer.ts`):
+   mint authority 20, freeze authority 15, top-10 holders 20, GT Score 10,
+   sellability 15, trade pattern 10, size floor 10. ≥ 70 SCOUT, 40–69
+   WATCH, < 40 AVOID. No LLM in the score — it is fully reproducible.
+4. **Remember** — every verdict is appended to the ledger
+   (`data/ledger.json`) and re-checked 24h and 7d later by rule
+   (`scripts/recheck.ts`): AVOID is right if the token lost ≥ 50% (price
+   or liquidity), SCOUT is right if it did not lose ≥ 50%, WATCH is right
+   if it moved < 50% either way.
+
+Runs are triggered every 6h by GitHub Actions
+(`.github/workflows/scout.yml`, `POST /api/run` with `x-cron-secret`),
+or manually with `npm run scout`.
+
+## Latest run (corrected scores)
+
+Run `run-20261204-0149` (4 Dec 2026, 20 pools considered, 8 scored):
+
+| Token | Recorded | Corrected | Verdict |
+|---|---|---|---|
+| GLACIER | 80 SCOUT | **65 WATCH** | corrected |
+| Quantumcat | 88 SCOUT | **73 SCOUT** | corrected |
+| ZTONKS | 88 SCOUT | **73 SCOUT** | corrected |
+| SHELL | 88 SCOUT | **73 SCOUT** | corrected |
+| PQC / HEHE / QGLOW / QCAT | 68 WATCH | 68 WATCH | unchanged |
+
+Recorded totals were 4 SCOUT / 4 WATCH; **corrected totals are
+3 SCOUT / 5 WATCH**.
+
+Why: the top_holders parser only handled the endpoint's list shape. When
+the endpoint returned an empty holder list, the scout computed a 0.0%
+top-10 share and awarded a full pass (+20) instead of unknown (+5) — and
+when it returned the single-object shape
+(`{ data: { attributes: { holders: [...] } } }`) the data was discarded as
+an unexpected shape. The parser now handles both shapes and treats an
+empty holder list as unknown, not 0% (`lib/coingecko.ts`,
+`parseTopHoldersResponse`). The correction is verified locally by
+`npm test` (14 tests, incl. a score replay of all eight 0149 verdicts)
+and `npx tsx scripts/verify-corrected-scores.ts`, which replays the run
+from the recorded ledger and asserts the corrected totals.
+
+The recorded verdicts in `data/ledger.json` keep their original scores —
+history is not rewritten; the correction is documented here and applies
+to every run after the fix.
+
+## Verdict ledger & persistence
+
+The ledger is JSON today (`data/ledger.json`, committed so the demo has
+history). On Vercel, writes land in the warm instance's `/tmp` and are
+lost on cold start / redeploy — the deployed dashboard therefore shows
+the baked-in ledger plus whatever the warm instance has appended since
+deploy. The migration to a persistent Turso (libSQL) ledger is planned
+in [`docs/turso-migration-plan.md`](docs/turso-migration-plan.md) and is
+the next infrastructure step before submission.
+
 ## Setup
 
 ```bash
@@ -60,13 +127,17 @@ npm run dev                  # dashboard at http://localhost:3000
 
 `COINGECKO_API_TIER=demo` uses `x-cg-demo-api-key` against
 `api.coingecko.com`; `pro` uses `x-cg-pro-api-key` against
-`pro-api.coingecko.com`. Swap tiers by changing the env var only — the
-key is never committed.
+`pro-api.coingecko.com`. Swap tiers by changing the env var only.
+
+**No API key is in this repo, ever.** Keys live only in environment
+variables (locally `.env.local`, on Vercel as project env vars) and are
+never committed, never logged, and never sent to the browser. The server
+is the only thing that calls CoinGecko with a key.
 
 ## Repo layout
 
 ```
-app/                  # Next.js dashboard + /api/run, /api/brief
+app/                  # Next.js dashboard + /api/run, /api/brief, /api/recheck
 lib/coingecko.ts      # CoinGecko client (Demo + Pro, rate-limit guard, cache)
 lib/solana.ts         # Solana RPC: mint/freeze authority reads
 lib/agent/
@@ -75,13 +146,19 @@ lib/agent/
   memory.ts           # verdict ledger (JSON now; Turso later) + hit-rate + judging rules
   brief.ts            # Groq reasoning -> prose rationale + daily brief
   runner.ts           # one scout run: discover -> diligence -> score -> store
+  recheck.ts          # 24h/7d outcome re-checks
 scripts/
   scout.ts            # CLI: npm run scout
   recheck.ts          # CLI: npm run recheck (24h/7d outcome re-checks)
   brief.ts            # CLI: npm run brief (daily brief generation)
+  verify-corrected-scores.ts  # replay run-20261204-0149 with the top_holders fix
+tests/
+  top-holders.test.ts # parser shapes + 0149 score replay (npm test)
 data/
   ledger.json         # verdict ledger (committed so the demo has history)
   runs/               # per-run reports
+docs/
+  turso-migration-plan.md  # persistent-ledger migration plan (Turso)
 ```
 
 ## Safety

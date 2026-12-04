@@ -17,7 +17,7 @@ import {
   listNewSolanaPools,
 } from "../coingecko";
 import { getMintAuthorities } from "../solana";
-import { appendVerdict, runsDir } from "./memory";
+import { appendVerdict, isTursoEnabled, runsDir, saveRunReport } from "./memory";
 import { scorePool } from "./scorer";
 import type {
   Diligence,
@@ -251,5 +251,17 @@ export async function runScout(
     errors,
     persisted,
   };
+
+  // Durable record: when Turso is configured, the run report also lands in
+  // the runs table (the JSON file above stays the local/warm-instance
+  // record). The row is written with persisted=true — its presence in
+  // Turso IS the durable persist. `persisted` on the returned report means
+  // the report reached at least one store.
+  if (isTursoEnabled()) {
+    const tursoOk = await saveRunReport({ ...report, persisted: true });
+    if (tursoOk) report.persisted = true;
+    else console.warn(`run report not persisted to Turso (${runId})`);
+  }
+
   return report;
 }

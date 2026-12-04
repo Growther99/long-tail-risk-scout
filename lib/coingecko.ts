@@ -262,6 +262,78 @@ export interface TopHoldersResult {
   unavailable: string | null;
 }
 
+/** Result of the pure top_holders parser (no network, unit-testable). */
+export interface ParsedTopHolders {
+  holders: Array<{ address: string; pct: number }> | null;
+  /** Reason when holders === null (unexpected shape / empty list). */
+  unavailable: string | null;
+}
+
+/**
+ * Pure parser for GET /onchain/networks/solana/tokens/{address}/top_holders.
+ *
+ * The endpoint returns TWO shapes:
+ *  - list:   { data: [ { attributes: { address, percentage } }, ... ] }
+ *  - single: { data: { attributes: { holders: [ { address, percentage }, ... ] } } }
+ *
+ * An EMPTY holder list means "no data", not "perfectly distributed": it
+ * returns holders === null (unknown) instead of a 0.0% top-10 share,
+ * which the scorer would otherwise reward as a full pass (+20 instead of
+ * the +5 an unknown earns). That gap inflated four run-20261204-0149
+ * scores (GLACIER 80, Quantumcat/ZTONKS/SHELL 88) — corrected to 65/73.
+ */
+export function parseTopHoldersResponse(body: unknown): ParsedTopHolders {
+  const data = (body as { data?: unknown })?.data;
+  let rows: unknown[] | null = null;
+  if (Array.isArray(data)) {
+    rows = data;
+  } else if (data !== null && typeof data === "object") {
+    const holders = (data as { attributes?: { holders?: unknown } })
+      .attributes?.holders;
+    if (Array.isArray(holders)) {
+      rows = holders;
+    } else if (typeof holders === "number") {
+      return {
+        holders: null,
+        unavailable:
+          "top_holders: holder count only, no distribution (unknown)",
+      };
+    } else {
+      return {
+        holders: null,
+        unavailable:
+          "top_holders: unexpected response shape (no holders array)",
+      };
+    }
+  } else {
+    return {
+      holders: null,
+      unavailable: "top_holders: unexpected response shape (no data)",
+    };
+  }
+  const holders = rows
+    .map((row) => {
+      const a = (row as { attributes?: Record<string, unknown> })
+        ?.attributes ?? {};
+      const address =
+        typeof a.address === "string" ? a.address : "";
+      const pct = numOrNull(a.percentage as Num)
+        ?? numOrNull(a.percent as Num)
+        ?? numOrNull(a.share as Num)
+        ?? 0;
+      return { address, pct };
+    })
+    .filter((h) => h.address.length > 0);
+  if (holders.length === 0) {
+    return {
+      holders: null,
+      unavailable:
+        "top_holders: empty holder list — treated as unknown, not 0%",
+    };
+  }
+  return { holders, unavailable: null };
+}
+
 /**
  * GET /onchain/networks/solana/tokens/{address}/top_holders.
  * Returns holders === null (never throws) when the endpoint is tier-gated
@@ -276,28 +348,12 @@ export async function getTopHolders(
     const { body } = await fetchJson(
       `/onchain/networks/solana/tokens/${tokenAddress}/top_holders`,
     );
-    const data = (body as { data?: unknown })?.data;
-    if (!Array.isArray(data)) {
-      return {
-        holders: null,
-        sourceUrl,
-        unavailable: "top_holders: unexpected response shape (no data array)",
-      };
-    }
-    const holders = data
-      .map((row) => {
-        const a = (row as { attributes?: Record<string, unknown> })
-          ?.attributes ?? {};
-        const address =
-          typeof a.address === "string" ? a.address : "";
-        const pct = numOrNull(a.percentage as Num)
-          ?? numOrNull(a.percent as Num)
-          ?? numOrNull(a.share as Num)
-          ?? 0;
-        return { address, pct };
-      })
-      .filter((h) => h.address.length > 0);
-    return { holders, sourceUrl, unavailable: null };
+    const parsed = parseTopHoldersResponse(body);
+    return {
+      holders: parsed.holders,
+      sourceUrl,
+      unavailable: parsed.unavailable,
+    };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     return { holders: null, sourceUrl, unavailable: `top_holders: ${msg}` };

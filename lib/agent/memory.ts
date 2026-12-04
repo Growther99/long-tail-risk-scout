@@ -1,19 +1,33 @@
 // Verdict ledger — the agent's memory.
-// v1 store is JSON-in-repo (data/ledger.json) so the build works with zero
-// external accounts. The interface is deliberately narrow so it can be
-// swapped for Turso (libSQL) later without touching the scorer or the
-// dashboard: loadLedger / saveLedger / appendVerdict / hitRate / recheck.
+// The persistence interface is deliberately narrow so the store can be
+// swapped without touching the scorer, the re-checker, or the dashboard:
+// loadLedger / saveLedger / appendVerdict / saveRunReport / listRunReports
+// plus the pure functions hitRate / judgeOutcome.
+//
+// STORE SELECTION: Turso (libSQL, lib/agent/ledger-store.ts) when
+// TURSO_DATABASE_URL + TURSO_AUTH_TOKEN are both set; otherwise the JSON
+// ledger in the repo (data/ledger.json). Local dev keeps working with zero
+// accounts; on Vercel the JSON path is the warm-instance /tmp copy and is
+// lost on cold start / redeploy — that is what Turso fixes.
 //
 // WRITE SAFETY (Vercel): the deployed filesystem outside /tmp is READ-ONLY
 // (EROFS). Reads always come from the baked-in data/ledger.json shipped in
 // the deployment. Writes go to a writable base dir — os.tmpdir() on Vercel,
 // the repo data/ dir locally — and NEVER throw: a failed persist is logged
-// and the run continues, so /api/run always returns its report.
+// and the run continues, so /api/run always returns its report. The Turso
+// store keeps the same never-throw contract (a Turso failure logs and
+// returns false).
 
 import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import type { Ledger, VerdictKind, VerdictRecord } from "./types";
+import type { Ledger, RunReport, VerdictKind, VerdictRecord } from "./types";
+import * as turso from "./ledger-store";
+
+/** True when the Turso store is configured (both env vars set). */
+export function isTursoEnabled(): boolean {
+  return turso.isTursoConfigured();
+}
 
 /** Vercel sets VERCEL=1 in every runtime (incl. serverless functions). */
 const IS_VERCEL = process.env.VERCEL === "1";
@@ -39,7 +53,12 @@ export function runsDir(): string {
   return path.join(writableBaseDir(), "runs");
 }
 
-export async function loadLedger(): Promise<Ledger> {
+// ---------------------------------------------------------------------------
+// JSON store (local dev + fallback). Kept private; the exported functions
+// below select between this and Turso.
+// ---------------------------------------------------------------------------
+
+async function loadJsonLedger(): Promise<Ledger> {
   // Prefer the writable copy (it holds verdicts appended since deploy);
   // fall back to the baked-in ledger shipped with the deployment.
   for (const p of [writableLedgerPath(), ledgerPath()]) {
@@ -58,7 +77,7 @@ export async function loadLedger(): Promise<Ledger> {
  * other write failure) it logs and returns false so the caller can keep
  * going with the in-memory ledger. Returns true when the write landed.
  */
-export async function saveLedger(ledger: Ledger): Promise<boolean> {
+async function saveJsonLedger(ledger: Ledger): Promise<boolean> {
   ledger.updatedAt = new Date().toISOString();
   try {
     await fs.mkdir(path.dirname(writableLedgerPath()), { recursive: true });
@@ -76,12 +95,76 @@ export async function saveLedger(ledger: Ledger): Promise<boolean> {
   }
 }
 
-export async function appendVerdict(record: VerdictRecord): Promise<void> {
-  const ledger = await loadLedger();
+async function appendJsonVerdict(record: VerdictRecord): Promise<void> {
+  const ledger = await loadJsonLedger();
   const idx = ledger.verdicts.findIndex((v) => v.id === record.id);
   if (idx >= 0) ledger.verdicts[idx] = record;
   else ledger.verdicts.push(record);
-  await saveLedger(ledger);
+  await saveJsonLedger(ledger);
+}
+
+/** Run reports from the JSON files in runsDir(), oldest first. */
+async function listJsonRunReports(): Promise<RunReport[]> {
+  try {
+    const files = (await fs.readdir(runsDir())).filter(
+      (f) => f.startsWith("run-") && f.endsWith(".json"),
+    );
+    const reports: RunReport[] = [];
+    for (const f of files) {
+      try {
+        const raw = await fs.readFile(path.join(runsDir(), f), "utf-8");
+        const parsed = JSON.parse(raw) as Omit<RunReport, "persisted">;
+        reports.push({ ...parsed, persisted: true });
+      } catch {
+        // Skip an unreadable file; one bad file must not hide the rest.
+      }
+    }
+    reports.sort(
+      (a, b) => Date.parse(a.startedAt) - Date.parse(b.startedAt),
+    );
+    return reports;
+  } catch {
+    return [];
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Selectors — same names and contracts as before, Turso when configured.
+// ---------------------------------------------------------------------------
+
+export async function loadLedger(): Promise<Ledger> {
+  if (isTursoEnabled()) return turso.loadLedger();
+  return loadJsonLedger();
+}
+
+/**
+ * Persist the ledger. NEVER throws: on failure it logs and returns false
+ * so the caller can keep going with the in-memory ledger.
+ */
+export async function saveLedger(ledger: Ledger): Promise<boolean> {
+  if (isTursoEnabled()) return turso.saveLedger(ledger);
+  return saveJsonLedger(ledger);
+}
+
+export async function appendVerdict(record: VerdictRecord): Promise<void> {
+  if (isTursoEnabled()) return turso.appendVerdict(record);
+  return appendJsonVerdict(record);
+}
+
+/**
+ * Persist one run report. Turso mode: upsert into the runs table.
+ * JSON mode: the runner already wrote the report file into runsDir(),
+ * so this is a no-op that returns true.
+ */
+export async function saveRunReport(report: RunReport): Promise<boolean> {
+  if (isTursoEnabled()) return turso.saveRunReport(report);
+  return true;
+}
+
+/** All run reports, oldest first. Turso mode reads the runs table. */
+export async function listRunReports(): Promise<RunReport[]> {
+  if (isTursoEnabled()) return turso.listRunReports();
+  return listJsonRunReports();
 }
 
 /** Measured hit rate per verdict class, from completed 24h re-checks. */

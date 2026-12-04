@@ -1,6 +1,4 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
-import { loadLedger, hitRate, runsDir } from "@/lib/agent/memory";
+import { loadLedger, hitRate, listRunReports } from "@/lib/agent/memory";
 import type { RunReport, VerdictKind } from "@/lib/agent/types";
 
 export const dynamic = "force-dynamic";
@@ -38,25 +36,15 @@ function fmtTime(iso: string): string {
   });
 }
 
-/** Newest data/runs/run-*.json, or null when there are no runs yet. */
+/** Newest run report, or null when there are no runs yet.
+ *  Reads through the store selector (Turso when configured, else the JSON
+ *  files) — the previous version read runsDir() directly, which on Vercel
+ *  is the warm instance's /tmp and is empty after a redeploy, so the
+ *  dashboard always showed "no runs yet" even with runs in the ledger. */
 async function loadLatestRun(): Promise<RunReport | null> {
   try {
-    const files = (await fs.readdir(runsDir())).filter(
-      (f) => f.startsWith("run-") && f.endsWith(".json"),
-    );
-    if (files.length === 0) return null;
-    const withMtime = await Promise.all(
-      files.map(async (f) => ({
-        file: f,
-        mtime: (await fs.stat(path.join(runsDir(), f))).mtimeMs,
-      })),
-    );
-    withMtime.sort((a, b) => b.mtime - a.mtime);
-    const raw = await fs.readFile(
-      path.join(runsDir(), withMtime[0].file),
-      "utf-8",
-    );
-    return JSON.parse(raw) as RunReport;
+    const reports = await listRunReports();
+    return reports.length > 0 ? reports[reports.length - 1] : null;
   } catch {
     return null;
   }
