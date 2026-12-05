@@ -1,8 +1,12 @@
 name: Scout (6-hourly)
 
-# Autonomous scout: every 6h, trigger one scout run on the live deployment.
+# Autonomous scout: every 6h, trigger one scout run on the live deployment,
+# then re-check due verdicts (24h/7d) so old verdicts are re-scored with the
+# current parser. Without the recheck step the ledger freezes at the last
+# scout run and stale scores (e.g. the inflated run-0149 SCOUT scores) are
+# never corrected.
 # Requires the CRON_SECRET repository secret (Settings -> Secrets and
-# variables -> Actions). The endpoint is secret-guarded: a wrong or missing
+# variables -> Actions). The endpoints are secret-guarded: a wrong or missing
 # secret returns 401 and the job fails.
 #
 # COINGECKO_API_KEY is live in Vercel production (since 4 Dec 02:52 WIB).
@@ -32,4 +36,18 @@ jobs:
           echo "HTTP $http_code"
           cat /tmp/run.json
           python3 -c "import json; d=json.load(open('/tmp/run.json')); print('run:', d.get('runId'), '| tier:', d.get('tier'), '| considered:', d.get('poolsConsidered'), '| scored:', d.get('poolsScored'), '| verdicts:', d.get('verdicts'))" 2>/dev/null || true
+          test "$http_code" = "200"
+
+      - name: Recheck due verdicts
+        env:
+          RECHECK_URL: https://long-tail-risk-scout.vercel.app/api/recheck
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          http_code=$(curl -sS -o /tmp/recheck.json -w "%{http_code}" -X POST "$RECHECK_URL" \
+            -H "x-cron-secret: $CRON_SECRET" \
+            -H "content-type: application/json" \
+            --max-time 300)
+          echo "HTTP $http_code"
+          cat /tmp/recheck.json
           test "$http_code" = "200"
