@@ -9,9 +9,7 @@ links to the CoinGecko API call behind it.
 
 **Live demo:** https://long-tail-risk-scout.vercel.app
 
-**Demo video (2–3 min):** coming soon — YouTube link will be added here
-before submission.
-<!-- TODO: replace the line above with the YouTube demo video URL. -->
+**Demo video (2–3 min):** https://www.youtube.com/watch?v=U2GMGlHqbj8
 
 **Memory is the differentiator.** Every verdict goes into a ledger and is
 re-checked after 24h and 7d. The dashboard shows a live, *measured* hit
@@ -106,15 +104,31 @@ The recorded verdicts in `data/ledger.json` keep their original scores —
 history is not rewritten; the correction is documented here and applies
 to every run after the fix.
 
+## Latest clean run after the tier fix
+
+Run `run-20261205-1052` (5 Dec 2026, 8 scored) is the first run with
+real, differentiated scores after the fix below — **5 SCOUT @ 73**
+(BTCTO, $Richie, TREND, DEAD, LIFE) and **3 WATCH @ 65** (TUPKA,
+RACCOON-G, and one emoji-named token). The recheck step also ran for
+the first time: 18 older verdicts received 24h outcomes. Ledger totals
+after this run: **34 verdicts — 9 SCOUT / 25 WATCH / 0 AVOID**.
+Measured hit rates: SCOUT 1/4 correct, WATCH 8/14 correct.
+
+Why the runs before it scored flat: the deployment had
+`COINGECKO_API_TIER=PRO` (uppercase) while the client only treats the
+exact lowercase value `pro` as the Pro tier, so every call fell back to
+the demo host and the Pro key was rejected (HTTP 400) — the scorer then
+fell back to discovery rows and every pool scored a flat 54. Fixed
+5 Dec 2026 (env corrected to `pro`, redeployed); the 10:52 run above
+proves the fix with real scores.
+
 ## Verdict ledger & persistence
 
-The ledger is JSON today (`data/ledger.json`, committed so the demo has
-history). On Vercel, writes land in the warm instance's `/tmp` and are
-lost on cold start / redeploy — the deployed dashboard therefore shows
-the baked-in ledger plus whatever the warm instance has appended since
-deploy. The migration to a persistent Turso (libSQL) ledger is planned
-in [`docs/turso-migration-plan.md`](docs/turso-migration-plan.md) and is
-the next infrastructure step before submission.
+The ledger is persistent in Turso (libSQL) since 4 Dec 2026 — the
+deployed dashboard reads and writes the same ledger across deploys and
+cold starts. `data/ledger.json` remains in the repo as the committed
+history that seeded it. Migration notes live in
+[`docs/turso-migration-plan.md`](docs/turso-migration-plan.md).
 
 ## Setup
 
