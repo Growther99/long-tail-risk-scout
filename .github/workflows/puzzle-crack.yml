@@ -1,0 +1,35 @@
+name: puzzle-crack
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "targets/puzzle-ponyin/**"
+      - ".github/workflows/puzzle-crack.yml"
+permissions:
+  contents: read
+jobs:
+  brute6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        prefix: ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z","0","1","2","3","4","5","6","7","8","9"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build solver
+        run: gcc -O3 -march=native -pthread -o crack targets/puzzle-ponyin/crack.c && nproc
+      - name: Brute 6-char shard ${{ matrix.prefix }}
+        run: |
+          set +e
+          ./crack 4 5 abcdefghijklmnopqrstuvwxyz0123456789 "${{ matrix.prefix }}" > result.txt 2> log.txt
+          echo "exit=$?"
+          cat log.txt
+          cat result.txt
+          echo "SHARD_DONE prefix=${{ matrix.prefix }}" >> result.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: puzzle6-${{ matrix.prefix }}
+          path: result.txt
+          retention-days: 7
